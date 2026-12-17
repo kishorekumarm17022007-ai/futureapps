@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .box1{
+            background-image: url("https://i.pinimg.com/1200x/03/74/63/0374639ae1bedd84adc37e425f2abf35.jpg");
+            background-repeat: no-repeat;
+            width: 400px;
+            height: 600px;
+            background-size: contain;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        #image{
+             position: absolute;
+             margin-top: 150px;
+             margin-left: 110px;
+             width: 200px;
+             height: 200px;
+        }
+        .main-box{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            row-gap: 10px;
+        }
+        .main-box button{
+            background-color: rgba(230, 5, 5, 0.683);
+            padding: 10px 20px;
+            color: white;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            font-size: 20px;
+            outline: 0;
+            border: 0;
+            border-radius: 4px;
+        }
+        .main-box button:hover{
+            background-color: rgb(255, 0, 0);
+        }
+        .main-box input {
+            display: none;
+        }
+        .main-box h1{
+            color: rgb(1, 47, 49);
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            font-size: 30px;
+            font-weight: 800;
+        }
+        .p{
+            color: rgb(255, 0, 0);
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            font-weight: 900;
+        }
+        .f{
+            color: rgb(0, 17, 255);
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            font-weight: 900;
+        }
+        label{
+            background-color: rgb(8, 27, 235);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            font-weight: 800;
+            font-size: 19px;
+            outline: 0px;
+        }
+        label:hover{
+            background-color:rgb(0, 7, 102);
+        }
+        #loading{
+            display: none;
+        }
+        .box0{
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-box">
+       <h1>Upload a <span class="p">Picture</span> and discover your <span class="f">Future.</span></h1> 
+       <label for="files" id="label">Upload Here</label>
+       <input type="file" id="files">
+       <button id="btn">Done</button>
+    </div>
+    <img src="https://www.image2url.com/r2/default/gifs/1797535189666-7c148099-d50e-4849-b96d-719a2c0b0f36.gif" width="200px" id="loading">
+
+    <div class="box0">
+        <div class="box1">
+        <img src="carimage.jpg" width="150px" id="image">
+    </div>
+    </div>
+    
+    <script>
+        let mainBox = document.querySelector(".main-box");
+        let imageFiles = document.getElementById("files");
+        let loadingImage = document.getElementById("loading");
+        let box1 = document.querySelector(".box1");
+        let box0 = document.querySelector(".box0");
+        let img = document.getElementById("image");
+        let label = document.getElementById("label");
+        let btn = document.getElementById("btn");
+
+        btn.addEventListener("click",enter);
+
+        function enter(){
+            if(imageFiles.value === ""){
+                alert("You should Select your Image");
+            }
+            else{
+                loadingImage.style.display = "block";
+                mainBox.style.display = "none";
+                let loadingTimes = setTimeout(() => {
+                loadingImage.style.display = "none";
+                showMainContent();
+                }, 5000);
+                function showMainContent(){
+                    box1.style.display = 'block';
+                    box0.style.display = 'block';
+                    img.style.display = "block";
+                    let showimages = URL.createObjectURL(imageFiles.files[0]);
+                    img.src = showimages;
+                }
+            }
+        }
+
+    </script>
+</body>
+</html>
